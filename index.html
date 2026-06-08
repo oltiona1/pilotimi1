@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petit — Premium Kids' Clothing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Petit</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">New In</a></li>
+        <li><a href="pages/girls.html">Girls</a></li>
+        <li><a href="pages/boys.html">Boys</a></li>
+        <li><a href="#">Baby</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#">Search</a>
+        <a href="#">Account</a>
+        <a href="#" data-action="cart">Bag <span class="cart-count">0</span></a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-label">Spring / Summer 2026</div>
+      <h1>Effortless style<br>for little explorers</h1>
+      <p>Premium organic cotton, timeless silhouettes, and playful details — designed for children who move, play, and dream.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="pages/girls.html" class="btn btn-primary">Shop Girls →</a>
+        <a href="pages/boys.html" class="btn btn-outline">Shop Boys</a>
+      </div>
+    </div>
+    <div class="hero-image" style="background:linear-gradient(135deg,#d4e0d0,#c5d5c0,#a8c4a0,#7D9B76);">
+      <div class="placeholder">
+        <div class="tag">New Collection</div>
+        <div class="title">Summer<br>Essentials</div>
+        <div class="sub">Discover the season's finest</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+      </div>
+      <div class="cat-grid">
+        <a href="pages/girls.html" class="cat-card">
+          <div class="bg" style="background:linear-gradient(135deg,#f5e6e0,#e8d5cb);"></div>
+          <div class="label">Girls</div>
+          <div class="count">6 items</div>
+        </a>
+        <a href="pages/boys.html" class="cat-card">
+          <div class="bg" style="background:linear-gradient(135deg,#dce8f0,#c5d5e0);"></div>
+          <div class="label">Boys</div>
+          <div class="count">6 items</div>
+        </a>
+        <div class="cat-card">
+          <div class="bg" style="background:linear-gradient(135deg,#e8f0e0,#d5e5cc);"></div>
+          <div class="label">Baby</div>
+          <div class="count">Coming soon</div>
+        </div>
+        <div class="cat-card">
+          <div class="bg" style="background:linear-gradient(135deg,#f0ebe0,#e5dcc8);"></div>
+          <div class="label">Accessories</div>
+          <div class="count">Coming soon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <h2>New Arrivals</h2>
+        <a href="pages/girls.html" class="link-arrow">View All →</a>
+      </div>
+      <div class="product-grid" id="featured-products">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <div class="features container">
+    <div class="feature">
+      <div class="icon">🌿</div>
+      <h4>Organic Materials</h4>
+      <p>GOTS-certified cotton, grown without pesticides — soft on skin, kind to the planet.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🧵</div>
+      <h4>Built to Last</h4>
+      <p>Reinforced seams and quality fabrics that survive countless washes and wild adventures.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🌍</div>
+      <h4>Ethically Made</h4>
+      <p>Fair wages, safe conditions, low-impact production. Every piece has a story.</p>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <section class="banner">
+    <h2>Made to last. Designed to love.</h2>
+    <p>Every piece is crafted from certified organic materials, designed for real play and real life.</p>
+    <a href="#" class="btn btn-outline">Our Story</a>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h3>Join the Petit family</h3>
+    <p>Be the first to know about new collections, exclusive offers, and stories from our workshop.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thanks for subscribing!');">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit" class="btn btn-primary btn-sm">Sign Up</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo">Petit</a>
+        <p style="font-size:13px;line-height:1.7;margin-top:8px;">
+          Premium clothing for children who move, play, explore, and dream. Ethically made with organic materials.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="pages/girls.html">Girls</a>
+        <a href="pages/boys.html">Boys</a>
+        <a href="#">Baby</a>
+        <a href="#">Accessories</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Petit. All rights reserved.</div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay"></div>
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-close">✕</button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="amount">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="alert('Checkout coming soon!')">Checkout</button>
+      <span class="continue" onclick="closeCart()">Continue Shopping</span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script>
+    // Render featured products (mix of girls & boys)
+    const featured = [1, 7, 4, 10];
+    const grid = document.getElementById('featured-products');
+    grid.innerHTML = featured.map(id => {
+      const p = getProductById(id);
+      if (!p) return '';
+      return `
+        <div class="product-card" onclick="location.href='pages/product.html?id=${p.id}'">
+          <div class="img-wrap">
+            ${productImageHTML(p)}
+            ${p.badge ? `<span class="badge badge-${p.badge}">${p.badge === 'sale' ? 'Sale' : p.badge === 'new' ? 'New' : 'Organic'}</span>` : ''}
+            <button class="quick-add" data-quick-add="${p.id}" title="Quick add">+</button>
+          </div>
+          <div class="name">${p.name}</div>
+          <div class="category-tag">${p.category === 'girls' ? 'Girls' : 'Boys'} · ${p.subcategory}</div>
+          <div class="price">
+            ${p.originalPrice ? `<span class="old-price">${formatPrice(p.originalPrice)}</span><span class="sale-price">${formatPrice(p.price)}</span>` : formatPrice(p.price)}
+          </div>
+        </div>`;
+    }).join('');
+  </script>
+</body>
+</html>

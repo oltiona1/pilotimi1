@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petit — Nature-Inspired Kids' Clothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #2d2a26;
+      background: #fbf9f5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --bg: #fbf9f5;
+      --surface: #ffffff;
+      --text: #2d2a26;
+      --muted: #8b8578;
+      --green: #5a7d5a;
+      --green-light: #e8efe4;
+      --terracotta: #c4825c;
+      --sand: #f0ebe0;
+      --border: #e6e1d8;
+    }
+    .top-banner {
+      background: var(--green);
+      color: #fff; text-align: center; padding: 8px 24px;
+      font-size: 12px; letter-spacing: 0.5px;
+    }
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,249,245,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+    }
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: 'Newsreader', serif;
+      font-size: 28px; font-weight: 400; letter-spacing: -0.5px;
+      color: var(--green); cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-leaf { font-size: 22px; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px;
+      font-weight: 400; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-actions { display: flex; gap: 24px; align-items: center; }
+    .nav-actions a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 400; cursor: pointer; }
+    .cart-count { background: var(--terracotta); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-left: 4px; }
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 80px 80px 120px; background: var(--bg);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light); color: var(--green);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 12px; font-weight: 500; margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Newsreader', serif;
+      font-size: 58px; font-weight: 400; line-height: 1.08;
+      margin-bottom: 20px; color: var(--text);
+    }
+    .hero h1 em { font-style: italic; color: var(--green); }
+    .hero p {
+      font-size: 17px; color: var(--muted); line-height: 1.7;
+      max-width: 440px; margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 36px; font-size: 14px; font-weight: 500;
+      border: none; cursor: pointer; text-decoration: none; border-radius: 100px;
+      transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: #4a6d4a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(90,125,90,0.25); }
+    .btn-ghost { background: transparent; color: var(--text); font-weight: 400; margin-left: 16px; }
+    .btn-ghost:hover { color: var(--green); }
+    .hero-image {
+      background: linear-gradient(160deg, #e8efe4 0%, #d4e4cc 25%, #c5d8b8 50%, #a8c498 75%, var(--green) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-image::before {
+      content: ''; position: absolute; inset: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 40%);
+    }
+    .hero-visual {
+      position: relative; z-index: 1; text-align: center; color: #fff;
+    }
+    .hero-visual .tag {
+      font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      opacity: 0.8; margin-bottom: 16px;
+    }
+    .hero-visual .big-text {
+      font-family: 'Newsreader', serif;
+      font-size: 48px; font-weight: 300; line-height: 1.15;
+      font-style: italic;
+    }
+    .hero-visual .subtitle {
+      font-size: 16px; margin-top: 20px; opacity: 0.75;
+      font-weight: 300;
+    }
+    .features {
+      max-width: 1400px; margin: 0 auto; padding: 64px 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-icon {
+      font-size: 28px; width: 52px; height: 52px;
+      background: var(--green-light); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .feature p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .categories {
+      max-width: 1400px; margin: 0 auto; padding: 96px 48px;
+    }
+    .section-label {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green); font-weight: 500; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: 36px; font-weight: 400; margin-bottom: 48px;
+    }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .cat-card {
+      position: relative; aspect-ratio: 4/5; overflow: hidden;
+      border-radius: 16px; cursor: pointer;
+    }
+    .cat-card .bg { width: 100%; height: 100%; transition: transform 0.6s; }
+    .cat-card:hover .bg { transform: scale(1.06); }
+    .cat-card:nth-child(1) .bg { background: linear-gradient(160deg, #f5ebe0, #e8d5c0); }
+    .cat-card:nth-child(2) .bg { background: linear-gradient(160deg, #e0ecf0, #c8dce4); }
+    .cat-card:nth-child(3) .bg { background: linear-gradient(160deg, #e8f0e0, #d4e4c8); }
+    .cat-card:nth-child(4) .bg { background: linear-gradient(160deg, #f0e8e0, #e4d4c0); }
+    .cat-card .label {
+      position: absolute; bottom: 24px; left: 24px;
+      font-family: 'Newsreader', serif;
+      font-size: 22px; color: var(--text); font-weight: 400;
+    }
+    .cat-card .count {
+      position: absolute; bottom: 28px; right: 24px;
+      font-size: 12px; color: var(--muted);
+    }
+    .products {
+      max-width: 1400px; margin: 0 auto; padding: 0 48px 96px;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 48px;
+    }
+    .section-head .section-title { margin-bottom: 0; }
+    .section-head a {
+      font-size: 14px; color: var(--muted); text-decoration: none;
+      font-weight: 500; border-bottom: 1px solid transparent; padding-bottom: 2px;
+      transition: all 0.2s;
+    }
+    .section-head a:hover { color: var(--text); border-color: var(--green); }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    }
+    .product-card { cursor: pointer; }
+    .product-card .img {
+      aspect-ratio: 3/4; border-radius: 12px; margin-bottom: 16px;
+      position: relative; overflow: hidden; background: var(--sand);
+    }
+    .product-card .img-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--green); color: #fff; font-size: 10px;
+      padding: 3px 10px; border-radius: 100px; font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .product-card .img-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .img-inner { transform: scale(1.04); }
+    .product-card:nth-child(1) .img-inner { background: linear-gradient(160deg, #f5f0e8, #e8dcc8); }
+    .product-card:nth-child(2) .img-inner { background: linear-gradient(160deg, #e8f0e8, #d0e0cc); }
+    .product-card:nth-child(3) .img-inner { background: linear-gradient(160deg, #f0e8f0, #e0d4e0); }
+    .product-card:nth-child(4) .img-inner { background: linear-gradient(160deg, #e8e8f0, #d4d4e4); }
+    .product-card .name { font-size: 15px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+    .product-card .price { font-size: 15px; color: var(--muted); }
+    .product-card .old-price { text-decoration: line-through; color: #c4bdb0; margin-right: 8px; }
+    .quote {
+      background: var(--green);
+      color: #fff; text-align: center; padding: 100px 48px;
+    }
+    .quote-text {
+      font-family: 'Newsreader', serif;
+      font-size: 36px; font-weight: 300; font-style: italic;
+      max-width: 700px; margin: 0 auto 16px; line-height: 1.4;
+    }
+    .quote-author { font-size: 14px; opacity: 0.75; }
+    .footer {
+      background: #2d2a26; color: #a09888; padding: 80px 48px 40px;
+    }
+    .footer-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    }
+    .footer h4 { color: #fff; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; font-weight: 500; }
+    .footer a { color: #a09888; text-decoration: none; font-size: 14px; display: block; margin-bottom: 12px; transition: color 0.2s; }
+    .footer a:hover { color: #fff; }
+    .footer .logo { color: #fff; font-size: 24px; font-family: 'Newsreader', serif; display: inline-block; margin-bottom: 12px; }
+    .footer-newsletter { margin-top: 24px; }
+    .footer-newsletter p { font-size: 13px; margin-bottom: 12px; }
+    .newsletter-form { display: flex; gap: 8px; }
+    .newsletter-form input {
+      flex: 1; padding: 10px 16px; border: 1px solid #5a5448;
+      background: transparent; color: #fff; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif; font-size: 13px;
+    }
+    .newsletter-form button {
+      padding: 10px 24px; background: var(--green); color: #fff;
+      border: none; border-radius: 100px; font-size: 13px; font-weight: 500;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+    }
+    .footer-bottom {
+      max-width: 1400px; margin: 60px auto 0; padding-top: 24px;
+      border-top: 1px solid #3d3833; font-size: 12px;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 48px 24px; }
+      .hero-image { min-height: 400px; }
+      .cat-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">Free shipping on orders over $75 · Easy returns within 30 days</div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo"><span class="logo-leaf">🌿</span> Petit</div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">New In</a></li>
+        <li><a href="#">Girls</a></li>
+        <li><a href="#">Boys</a></li>
+        <li><a href="#">Baby</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Our Story</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#">Search</a>
+        <a href="#">Account</a>
+        <a href="#">Bag <span class="cart-count">2</span></a>
+      </div>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">🌱 Spring / Summer 2026</div>
+      <h1>Clothes that grow<br>with <em>your wild ones</em></h1>
+      <p>Timeless pieces crafted from organic cotton and natural dyes. Designed for muddy knees, tree climbing, and endless imagination.</p>
+      <div>
+        <a href="#" class="btn btn-primary">Explore the Collection →</a>
+        <a href="#" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-visual">
+        <div class="tag">New Collection</div>
+        <div class="big-text">Nature's<br>Playground</div>
+        <div class="subtitle">Organic cotton · Natural dyes · Timeless design</div>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">🌿</div>
+      <div><h4>Organic Materials</h4><p>GOTS-certified cotton, grown without pesticides — soft on skin and kind to the planet.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🧵</div>
+      <div><h4>Built to Last</h4><p>Reinforced seams and quality fabrics that survive countless washes and wild adventures.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌍</div>
+      <div><h4>Ethically Made</h4><p>Fair wages, safe conditions, and low-impact production — every piece has a story you can feel good about.</p></div>
+    </div>
+  </section>
+  <section class="categories">
+    <div class="section-label">Browse</div>
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="alert('Girls collection!')"><div class="bg"></div><div class="label">Girls</div><div class="count">24 items</div></div>
+      <div class="cat-card" onclick="alert('Boys collection!')"><div class="bg"></div><div class="label">Boys</div><div class="count">18 items</div></div>
+      <div class="cat-card" onclick="alert('Baby collection!')"><div class="bg"></div><div class="label">Baby</div><div class="count">12 items</div></div>
+      <div class="cat-card" onclick="alert('Accessories!')"><div class="bg"></div><div class="label">Accessories</div><div class="count">16 items</div></div>
+    </div>
+  </section>
+  <section class="products">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Fresh Picks</div>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <a href="#">View All →</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card" onclick="alert('Product: Meadow Dress')"><div class="img"><div class="img-tag">New</div><div class="img-inner"></div></div><div class="name">Meadow Sundress</div><div class="price">$48.00</div></div>
+      <div class="product-card" onclick="alert('Product: Explorer Set')"><div class="img"><div class="img-inner"></div></div><div class="name">Explorer Cotton Set</div><div class="price">$36.00</div></div>
+      <div class="product-card" onclick="alert('Product: Wild Denim Jacket')"><div class="img"><div class="img-inner"></div></div><div class="name">Wild Denim Jacket</div><div class="price"><span class="old-price">$62.00</span>$49.00</div></div>
+      <div class="product-card" onclick="alert('Product: Forest Knit')"><div class="img"><div class="img-inner"></div></div><div class="name">Forest Knit Sweater</div><div class="price">$42.00</div></div>
+    </div>
+  </section>
+  <section class="quote">
+    <div class="quote-text">"We believe every child deserves clothes as curious and playful as they are — made with respect for the world they'll inherit."</div>
+    <div class="quote-author">— Petit, est. 2026</div>
+  </section>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">🌿 Petit</div>
+        <p style="font-size:14px;line-height:1.7;margin-top:8px;">Nature-inspired clothing for wild-hearted children. Organic materials, ethical production, timeless design.</p>
+        <div class="footer-newsletter">
+          <p>Get 10% off your first order</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing!')">
+            <input type="email" placeholder="Your email"><button type="submit">Sign Up</button>
+          </form>
+        </div>
+      </div>
+      <div><h4>Shop</h4><a href="#">Girls</a><a href="#">Boys</a><a href="#">Baby</a><a href="#">Accessories</a><a href="#">Gift Cards</a></div>
+      <div><h4>About</h4><a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Materials</a><a href="#">Careers</a><a href="#">Press</a></div>
+      <div><h4>Help</h4><a href="#">Contact</a><a href="#">Shipping & Returns</a><a href="#">Size Guide</a><a href="#">Care Instructions</a><a href="#">FAQ</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 Petit. All rights reserved. Made with love for the wild ones.</div>
+  </footer>
+</body>
+</html>

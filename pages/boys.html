@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boys — Petit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">Petit</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">New In</a></li>
+        <li><a href="girls.html">Girls</a></li>
+        <li><a href="boys.html" class="active">Boys</a></li>
+        <li><a href="#">Baby</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#">Search</a>
+        <a href="#">Account</a>
+        <a href="#" data-action="cart">Bag <span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Collection Banner -->
+  <section class="collection-banner">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> / <span>Boys</span>
+    </div>
+    <h1>Boys</h1>
+    <p>Built for adventure — hard-wearing fabrics, timeless cuts, and details that can keep up with the wildest explorers.</p>
+  </section>
+
+  <!-- Filters + Products -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="sets">Sets</button>
+        <button class="filter-btn" data-filter="tops">Tops</button>
+        <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+        <button class="filter-btn" data-filter="basics">Basics</button>
+        <button class="filter-btn" data-filter="outerwear">Outerwear</button>
+        <button class="filter-btn" data-filter="knitwear">Knitwear</button>
+        <select class="sort-select" id="sort-boys">
+          <option value="default">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="boys-products">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="../index.html" class="logo">Petit</a>
+        <p style="font-size:13px;line-height:1.7;margin-top:8px;">Premium clothing for children who move, play, explore, and dream.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="girls.html">Girls</a><a href="boys.html">Boys</a><a href="#">Baby</a><a href="#">Accessories</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Careers</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size Guide</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Petit. All rights reserved.</div>
+  </footer>
+
+  <div class="cart-overlay"></div>
+  <div class="cart-drawer">
+    <div class="cart-header"><h3>Shopping Bag</h3><button class="cart-close">✕</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span class="amount">$0.00</span></div>
+      <button class="btn btn-primary btn-full" onclick="alert('Checkout coming soon!')">Checkout</button>
+      <span class="continue" onclick="closeCart()">Continue Shopping</span>
+    </div>
+  </div>
+  <div class="toast"></div>
+
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script>
+    function renderBoys(filter = 'all', sort = 'default') {
+      let products = getProductsByCategory('boys');
+      if (filter !== 'all') products = products.filter(p => p.subcategory === filter);
+      if (sort === 'price-asc') products.sort((a,b) => a.price - b.price);
+      if (sort === 'price-desc') products.sort((a,b) => b.price - a.price);
+      if (sort === 'name') products.sort((a,b) => a.name.localeCompare(b.name));
+
+      document.getElementById('boys-products').innerHTML = products.map(p => `
+        <div class="product-card" onclick="location.href='product.html?id=${p.id}'">
+          <div class="img-wrap">
+            ${productImageHTML(p, '../')}
+            ${p.badge ? `<span class="badge badge-${p.badge}">${p.badge === 'sale' ? 'Sale' : p.badge === 'new' ? 'New' : 'Organic'}</span>` : ''}
+            <button class="quick-add" data-quick-add="${p.id}" title="Quick add">+</button>
+          </div>
+          <div class="name">${p.name}</div>
+          <div class="category-tag">${p.subcategory}</div>
+          <div class="price">
+            ${p.originalPrice ? `<span class="old-price">${formatPrice(p.originalPrice)}</span><span class="sale-price">${formatPrice(p.price)}</span>` : formatPrice(p.price)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBoys(btn.dataset.filter, document.getElementById('sort-boys').value);
+      });
+    });
+
+    document.getElementById('sort-boys').addEventListener('change', (e) => {
+      const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+      renderBoys(activeFilter, e.target.value);
+    });
+
+    renderBoys();
+  </script>
+</body>
+</html>

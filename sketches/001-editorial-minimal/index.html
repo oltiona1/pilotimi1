@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petit — Premium Kids' Clothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eee;
+      padding: 0 48px;
+    }
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 400; letter-spacing: -0.5px;
+      color: #1a1a1a; cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: #666; font-size: 13px;
+      font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #1a1a1a; }
+    .nav-actions { display: flex; gap: 20px; align-items: center; }
+    .nav-actions a { color: #1a1a1a; text-decoration: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .cart-count { background: #7D9B76; color: #fff; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-left: 4px; }
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 85vh; background: #f8f6f3;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 80px 80px 120px;
+    }
+    .hero-label {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: #7D9B76; margin-bottom: 24px; font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px; font-weight: 400; line-height: 1.1;
+      margin-bottom: 24px; color: #1a1a1a;
+    }
+    .hero p {
+      font-size: 16px; color: #666; line-height: 1.7;
+      max-width: 420px; margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; font-size: 13px; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-primary { background: #1a1a1a; color: #fff; }
+    .btn-primary:hover { background: #333; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #1a1a1a; border: 1px solid #ccc; }
+    .btn-outline:hover { border-color: #1a1a1a; }
+    .hero-image {
+      background: linear-gradient(135deg, #d4e0d0 0%, #c5d5c0 30%, #a8c4a0 60%, #7D9B76 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-image-placeholder {
+      text-align: center; color: #fff;
+    }
+    .hero-image-placeholder .season {
+      font-size: 14px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px;
+    }
+    .hero-image-placeholder .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 400; line-height: 1.2;
+    }
+    .hero-image-placeholder .sub {
+      font-size: 15px; margin-top: 16px; opacity: 0.75;
+    }
+    .categories {
+      max-width: 1400px; margin: 0 auto; padding: 80px 48px 0;
+    }
+    .categories h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 400; margin-bottom: 40px;
+    }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .cat-card {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+      cursor: pointer; border-radius: 4px;
+    }
+    .cat-card .bg {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+    }
+    .cat-card:hover .bg { transform: scale(1.05); }
+    .cat-card.girls .bg { background: linear-gradient(135deg, #f5e6e0 0%, #e8d5cb 100%); }
+    .cat-card.boys .bg { background: linear-gradient(135deg, #dce8f0 0%, #c5d5e0 100%); }
+    .cat-card.baby .bg { background: linear-gradient(135deg, #e8f0e0 0%, #d5e5cc 100%); }
+    .cat-card.accessories .bg { background: linear-gradient(135deg, #f0ebe0 0%, #e5dcc8 100%); }
+    .cat-card .label {
+      position: absolute; bottom: 28px; left: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; color: #1a1a1a;
+    }
+    .cat-card .count {
+      position: absolute; bottom: 28px; right: 28px;
+      font-size: 12px; color: #999; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .products {
+      max-width: 1400px; margin: 0 auto; padding: 100px 48px;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 400;
+    }
+    .section-header a {
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #666; text-decoration: none; font-weight: 500;
+    }
+    .section-header a:hover { color: #1a1a1a; }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .product-card { cursor: pointer; }
+    .product-card .img {
+      aspect-ratio: 3/4; border-radius: 4px; margin-bottom: 14px;
+      position: relative; overflow: hidden;
+    }
+    .product-card .img-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .img-inner { transform: scale(1.04); }
+    .product-card:nth-child(1) .img-inner { background: linear-gradient(135deg, #f8f0e8, #e8d8c8); }
+    .product-card:nth-child(2) .img-inner { background: linear-gradient(135deg, #e8f0e8, #d0e0d0); }
+    .product-card:nth-child(3) .img-inner { background: linear-gradient(135deg, #f0e8f0, #e0d0e0); }
+    .product-card:nth-child(4) .img-inner { background: linear-gradient(135deg, #e8e8f0, #d0d0e0); }
+    .product-card .name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .product-card .price { font-size: 14px; color: #666; }
+    .product-card .old-price { text-decoration: line-through; color: #bbb; margin-right: 8px; font-size: 14px; }
+    .banner {
+      background: #f8f6f3; padding: 100px 48px; text-align: center;
+    }
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px; font-weight: 400; margin-bottom: 16px;
+    }
+    .banner p { font-size: 16px; color: #666; margin-bottom: 36px; }
+    .footer {
+      background: #1a1a1a; color: #999; padding: 80px 48px 40px;
+    }
+    .footer-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    }
+    .footer h4 { color: #fff; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; font-weight: 500; }
+    .footer a { color: #999; text-decoration: none; font-size: 13px; display: block; margin-bottom: 10px; }
+    .footer a:hover { color: #fff; }
+    .footer .logo { color: #fff; font-size: 22px; margin-bottom: 12px; display: inline-block; }
+    .footer-bottom {
+      max-width: 1400px; margin: 60px auto 0; padding-top: 24px;
+      border-top: 1px solid #333; font-size: 12px;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 48px 24px; }
+      .hero-image { min-height: 400px; }
+      .cat-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">Petit</div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">New In</a></li>
+        <li><a href="#">Girls</a></li>
+        <li><a href="#">Boys</a></li>
+        <li><a href="#">Baby</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#">Search</a>
+        <a href="#">Account</a>
+        <a href="#">Bag <span class="cart-count">2</span></a>
+      </div>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-label">Spring / Summer 2026</div>
+      <h1>Effortless style<br>for little explorers</h1>
+      <p>Premium organic cotton, timeless silhouettes, and playful details — designed for children who move, play, and dream.</p>
+      <div style="display:flex;gap:12px;">
+        <a href="#" class="btn btn-primary">Shop Girls →</a>
+        <a href="#" class="btn btn-outline">Shop Boys</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-placeholder">
+        <div class="season">New Collection</div>
+        <div class="title">Summer<br>Essentials</div>
+        <div class="sub">Discover the season's finest</div>
+      </div>
+    </div>
+  </section>
+  <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card girls" onclick="alert('Girls collection!')"><div class="bg"></div><div class="label">Girls</div><div class="count">24 items</div></div>
+      <div class="cat-card boys" onclick="alert('Boys collection!')"><div class="bg"></div><div class="label">Boys</div><div class="count">18 items</div></div>
+      <div class="cat-card baby" onclick="alert('Baby collection!')"><div class="bg"></div><div class="label">Baby</div><div class="count">12 items</div></div>
+      <div class="cat-card accessories" onclick="alert('Accessories!')"><div class="bg"></div><div class="label">Accessories</div><div class="count">16 items</div></div>
+    </div>
+  </section>
+  <section class="products">
+    <div class="section-header">
+      <h2>New Arrivals</h2>
+      <a href="#">View All →</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card" onclick="alert('Product: Linen Dress')"><div class="img"><div class="img-inner"></div></div><div class="name">Linen Sundress</div><div class="price">$48.00</div></div>
+      <div class="product-card" onclick="alert('Product: Cotton Set')"><div class="img"><div class="img-inner"></div></div><div class="name">Organic Cotton Set</div><div class="price">$36.00</div></div>
+      <div class="product-card" onclick="alert('Product: Denim Jacket')"><div class="img"><div class="img-inner"></div></div><div class="name">Mini Denim Jacket</div><div class="price"><span class="old-price">$62.00</span>$49.00</div></div>
+      <div class="product-card" onclick="alert('Product: Knit Sweater')"><div class="img"><div class="img-inner"></div></div><div class="name">Knit Sweater</div><div class="price">$42.00</div></div>
+    </div>
+  </section>
+  <section class="banner">
+    <h2>Made to last. Designed to love.</h2>
+    <p>Every piece is crafted from certified organic materials, designed for real play.</p>
+    <a href="#" class="btn btn-primary">Our Story</a>
+  </section>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Petit</div>
+        <p style="font-size:13px;line-height:1.7;margin-top:8px;">Premium clothing for children who move, play, explore, and dream. Ethically made with organic materials.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#">Girls</a><a href="#">Boys</a><a href="#">Baby</a><a href="#">Accessories</a></div>
+      <div><h4>About</h4><a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Careers</a><a href="#">Press</a></div>
+      <div><h4>Help</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size Guide</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 Petit. All rights reserved.</div>
+  </footer>
+</body>
+</html>
